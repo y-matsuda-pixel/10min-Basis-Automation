@@ -56,6 +56,7 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$(date -u +%u-%H-%M)" \< "1-00-10" -a "$(date -u +%u-%H)" = "1-00" ]; then
             git config --local user.email "action@github.com"
             git config --local user.name "GitHub Action"
+            git pull --rebase origin main
             git commit --allow-empty -m "Keep-alive: 自動停止防止"
             git push
           fi
