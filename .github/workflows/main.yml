@@ -51,12 +51,14 @@ jobs:
         run: python main.py
 
       - name: Keep Alive
-        if: github.event_schedule == '0 0 * * 1' || github.event_name == 'workflow_dispatch'
+        if: success()
         run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action"
-          git commit --allow-empty -m "Keep-alive: 自動停止防止"
-          git push
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$(date -u +%u-%H-%M)" \< "1-00-10" -a "$(date -u +%u-%H)" = "1-00" ]; then
+            git config --local user.email "action@github.com"
+            git config --local user.name "GitHub Action"
+            git commit --allow-empty -m "Keep-alive: 自動停止防止"
+            git push
+          fi
 
       - name: Upload screenshot on failure
         if: failure()
